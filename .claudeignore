@@ -1,0 +1,4 @@
+# .claudeignore
+.env
+.env.*
+*.env

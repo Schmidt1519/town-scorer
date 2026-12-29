@@ -1,0 +1,281 @@
+{
+  "asOf": "2026-12-23",
+  "note": "Expected results for checking the pipeline. Fiber ranges were read off FCC map charts and are approximate; null means not checked.",
+  "towns": [
+    {
+      "geoid": "2054450",
+      "name": "Park City",
+      "population": 7673,
+      "homes": 3187,
+      "medianIncome": 74301,
+      "pctNoWired": 14,
+      "miles": 2.8,
+      "nearestServed": "Valley Center",
+      "fiberPctRange": "70-80"
+    },
+    {
+      "geoid": "2015075",
+      "name": "Columbus",
+      "population": 2881,
+      "homes": 1434,
+      "medianIncome": 37961,
+      "pctNoWired": 29,
+      "miles": 12.1,
+      "nearestServed": "Baxter Springs",
+      "fiberPctRange": "90-100"
+    },
+    {
+      "geoid": "2025100",
+      "name": "Galena",
+      "population": 2754,
+      "homes": 1431,
+      "medianIncome": 49006,
+      "pctNoWired": 43,
+      "miles": 6.7,
+      "nearestServed": "Baxter Springs",
+      "fiberPctRange": "70-80"
+    },
+    {
+      "geoid": "2032275",
+      "name": "Hillsboro",
+      "population": 2700,
+      "homes": 1105,
+      "medianIncome": 63462,
+      "pctNoWired": 33,
+      "miles": 5.8,
+      "nearestServed": "Lehigh",
+      "fiberPctRange": "90-100"
+    },
+    {
+      "geoid": "2036225",
+      "name": "Kechi",
+      "population": 2901,
+      "homes": 1033,
+      "medianIncome": 113125,
+      "pctNoWired": 24,
+      "miles": 4.1,
+      "nearestServed": "Bel Aire",
+      "fiberPctRange": "70-80"
+    },
+    {
+      "geoid": "2012925",
+      "name": "Cherryvale",
+      "population": 2096,
+      "homes": 958,
+      "medianIncome": 50288,
+      "pctNoWired": 40,
+      "miles": 15.0,
+      "nearestServed": "Parsons",
+      "fiberPctRange": "90-100"
+    },
+    {
+      "geoid": "2068200",
+      "name": "Sterling",
+      "population": 2411,
+      "homes": 952,
+      "medianIncome": 54922,
+      "pctNoWired": 19,
+      "miles": 7.7,
+      "nearestServed": "Nickerson",
+      "fiberPctRange": "80-90"
+    },
+    {
+      "geoid": "2013925",
+      "name": "Clearwater",
+      "population": 2716,
+      "homes": 950,
+      "medianIncome": 83879,
+      "pctNoWired": 19,
+      "miles": 8.7,
+      "nearestServed": "Haysville",
+      "fiberPctRange": "90-100"
+    },
+    {
+      "geoid": "2065600",
+      "name": "Silver Lake",
+      "population": 1553,
+      "homes": 772,
+      "medianIncome": 56834,
+      "pctNoWired": 34,
+      "miles": 9.7,
+      "nearestServed": "Topeka",
+      "fiberPctRange": "0"
+    },
+    {
+      "geoid": "2005500",
+      "name": "Belle Plaine",
+      "population": 1449,
+      "homes": 752,
+      "medianIncome": 63214,
+      "pctNoWired": 43,
+      "miles": 6.0,
+      "nearestServed": "Mulvane",
+      "fiberPctRange": "80-90"
+    },
+    {
+      "geoid": "2010600",
+      "name": "Carbondale",
+      "population": 1341,
+      "homes": 595,
+      "medianIncome": 75750,
+      "pctNoWired": 22,
+      "miles": 14.9,
+      "nearestServed": "Topeka",
+      "fiberPctRange": "70-80"
+    },
+    {
+      "geoid": "2015325",
+      "name": "Conway Springs",
+      "population": 1573,
+      "homes": 573,
+      "medianIncome": 73320,
+      "pctNoWired": 16,
+      "miles": 12.2,
+      "nearestServed": "Norwich",
+      "fiberPctRange": "90-100"
+    },
+    {
+      "geoid": "2055100",
+      "name": "Peabody",
+      "population": 1196,
+      "homes": 502,
+      "medianIncome": 54653,
+      "pctNoWired": 42,
+      "miles": 8.0,
+      "nearestServed": "Elbing",
+      "fiberPctRange": "0"
+    },
+    {
+      "geoid": "2003250",
+      "name": "Auburn",
+      "population": 1144,
+      "homes": 486,
+      "medianIncome": 57875,
+      "pctNoWired": 30,
+      "miles": 10.9,
+      "nearestServed": "Topeka",
+      "fiberPctRange": "0"
+    },
+    {
+      "geoid": "2025200",
+      "name": "Galva",
+      "population": 1002,
+      "homes": 454,
+      "medianIncome": 91167,
+      "pctNoWired": 27,
+      "miles": 6.9,
+      "nearestServed": "McPherson",
+      "fiberPctRange": "90-100"
+    },
+    {
+      "geoid": "2053850",
+      "name": "Oxford",
+      "population": 964,
+      "homes": 447,
+      "medianIncome": 59167,
+      "pctNoWired": 43,
+      "miles": 12.1,
+      "nearestServed": "Winfield",
+      "fiberPctRange": "90-100"
+    },
+    {
+      "geoid": "2033375",
+      "name": "Hoyt",
+      "population": 935,
+      "homes": 413,
+      "medianIncome": 71364,
+      "pctNoWired": 25,
+      "miles": 14.9,
+      "nearestServed": "Topeka",
+      "fiberPctRange": "90-100"
+    },
+    {
+      "geoid": "2063150",
+      "name": "Satanta",
+      "population": 837,
+      "homes": 402,
+      "medianIncome": 51467,
+      "pctNoWired": 43,
+      "miles": 8.3,
+      "nearestServed": "Sublette",
+      "fiberPctRange": "90-100"
+    },
+    {
+      "geoid": "2001550",
+      "name": "Altamont",
+      "population": 993,
+      "homes": 396,
+      "medianIncome": 64716,
+      "pctNoWired": 20,
+      "miles": 10.5,
+      "nearestServed": "Parsons",
+      "fiberPctRange": "90-100"
+    },
+    {
+      "geoid": "2028675",
+      "name": "Greensburg",
+      "population": 722,
+      "homes": 368,
+      "medianIncome": 55000,
+      "pctNoWired": 34,
+      "miles": 10.1,
+      "nearestServed": "Haviland",
+      "fiberPctRange": "90-100"
+    },
+    {
+      "geoid": "2019300",
+      "name": "Eastborough",
+      "population": 919,
+      "homes": 365,
+      "medianIncome": 193250,
+      "pctNoWired": 7,
+      "miles": 4.7,
+      "nearestServed": "Wichita",
+      "fiberPctRange": null
+    },
+    {
+      "geoid": "2071950",
+      "name": "Udall",
+      "population": 807,
+      "homes": 361,
+      "medianIncome": 70667,
+      "pctNoWired": 29,
+      "miles": 10.3,
+      "nearestServed": "Mulvane",
+      "fiberPctRange": "90-100"
+    },
+    {
+      "geoid": "2045950",
+      "name": "Meriden",
+      "population": 716,
+      "homes": 315,
+      "medianIncome": 76667,
+      "pctNoWired": 43,
+      "miles": 12.7,
+      "nearestServed": "Topeka",
+      "fiberPctRange": "0"
+    },
+    {
+      "geoid": "2010475",
+      "name": "Canton",
+      "population": 706,
+      "homes": 307,
+      "medianIncome": 70729,
+      "pctNoWired": 34,
+      "miles": 7.0,
+      "nearestServed": "Lehigh",
+      "fiberPctRange": "90-100"
+    },
+    {
+      "geoid": "2044925",
+      "name": "Marquette",
+      "population": 585,
+      "homes": 307,
+      "medianIncome": 61923,
+      "pctNoWired": 19,
+      "miles": 8.8,
+      "nearestServed": "Lindsborg",
+      "fiberPctRange": "90-100"
+    }
+  ]
+}
