@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { markerRadius, scoreBand, spreadOverlaps } from './markers.ts'
+import { markerRadius, scoreBand, showsName, spreadOverlaps } from './markers.ts'
 
 describe('scoreBand', () => {
   it.each([
@@ -23,6 +23,16 @@ it('draws higher scores larger, and unknown scores smallest', () => {
   expect(markerRadius(null)).toBe(markerRadius(0))
 })
 
+it.each([
+  [1, false, true],
+  [10, false, true],
+  [11, false, false],
+  [11, true, true],
+  [null, false, false],
+])('for rank %s with selected %s, shows the name: %s', (rank, selected, shown) => {
+  expect(showsName(rank, selected)).toBe(shown)
+})
+
 describe('spreadOverlaps', () => {
   const gapBetween = (a: { x: number; y: number; r: number }, b: typeof a) =>
     Math.hypot(a.x - b.x, a.y - b.y) - a.r - b.r
@@ -43,11 +53,18 @@ describe('spreadOverlaps', () => {
     expect(gapBetween(a, b)).toBeGreaterThanOrEqual(0)
   })
 
-  it('separates a cluster of three', () => {
+  it('never moves a marker more than 10 pixels, even in a crowd, so it stays near its town', () => {
+    const crowd = Array.from({ length: 40 }, (_, i) => ({ x: i % 7, y: i % 5, r: 15 }))
+    const moves = spreadOverlaps(crowd).map((c, i) => Math.hypot(c.x - crowd[i].x, c.y - crowd[i].y))
+    expect(Math.max(...moves)).toBeLessThanOrEqual(10.001)
+  })
+
+  it('separates a cluster of three when the cap leaves room to', () => {
+    // The outer two need to move 8 pixels each, inside the 10 pixel cap.
     const [a, b, c] = spreadOverlaps([
       { x: 0, y: 0, r: 10 },
-      { x: 5, y: 0, r: 10 },
-      { x: 10, y: 0, r: 10 },
+      { x: 12, y: 0, r: 10 },
+      { x: 24, y: 0, r: 10 },
     ])
     expect(Math.min(gapBetween(a, b), gapBetween(b, c), gapBetween(a, c))).toBeGreaterThan(-0.5)
   })

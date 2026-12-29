@@ -1,7 +1,10 @@
 import type L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { useMemo, useRef, useState } from 'react'
+import { FilteredList } from './components/FilteredList.tsx'
+import { FilterPanel } from './components/FilterPanel.tsx'
 import { LayerPanel } from './components/LayerPanel.tsx'
+import { RankedList } from './components/RankedList.tsx'
 import { TownMap, type Layers } from './components/TownMap.tsx'
 import coverageJson from './data/coverage.json'
 import townsJson from './data/towns.json'
@@ -31,19 +34,24 @@ const boundsOf = (points: { lat: number; lon: number }[]): L.LatLngBoundsLiteral
   ]
 }
 
-// Extra room on the right, where the town names are.
-const FIT: L.FitBoundsOptions = { paddingTopLeft: [40, 40], paddingBottomRight: [90, 40] }
+// Extra room on the right, where the town names are. The zoom cap matters when one town is left.
+const FIT: L.FitBoundsOptions = {
+  paddingTopLeft: [40, 40],
+  paddingBottomRight: [90, 40],
+  maxZoom: 11,
+}
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 export default function App() {
   const mapRef = useRef<L.Map>(null)
   const [view, setView] = useState<View>('next')
   const [layers, setLayers] = useState(VIEW_LAYERS.next)
+  const [filters, setFilters] = useState(DEFAULT_FILTERS)
   const [selectedGeoid, setSelectedGeoid] = useState<string | null>(null)
 
   const { ranked, filteredOut } = useMemo(
-    () => rankTowns(candidates, DEFAULT_WEIGHTS, DEFAULT_FILTERS),
-    [],
+    () => rankTowns(candidates, DEFAULT_WEIGHTS, filters),
+    [filters],
   )
   const viewBounds = (next: View) =>
     boundsOf(next === 'next' && ranked.length > 0 ? ranked.map((r) => r.town) : served)
@@ -56,8 +64,17 @@ export default function App() {
 
   function select(geoid: string) {
     setSelectedGeoid(geoid)
+    // Picking a town from a list must show it, even if its layer was switched off.
+    const layer = ranked.some((r) => r.town.geoid === geoid) ? 'ranked' : 'filteredOut'
+    setLayers((current) => ({ ...current, [layer]: true }))
     const town = candidates.find((t) => t.geoid === geoid)
     if (town) mapRef.current?.panTo([town.lat, town.lon], { animate: !prefersReducedMotion() })
+  }
+
+  function selectFromList(geoid: string) {
+    select(geoid)
+    // On a phone the map is above the list, so bring it back into view.
+    mapRef.current?.getContainer().scrollIntoView({ block: 'nearest' })
   }
 
   const selectedRanked = ranked.find((r) => r.town.geoid === selectedGeoid)
@@ -82,7 +99,7 @@ export default function App() {
             </button>
           </div>
 
-          <p className="answer">
+          <p className="answer" role="status">
             {view === 'served' ? (
               <>
                 <strong>{served.length} Kansas towns</strong> are on IdeaTek&rsquo;s public service list. Hover
@@ -90,14 +107,25 @@ export default function App() {
               </>
             ) : top ? (
               <>
-                <strong>{top.town.name}</strong> scores highest of the {ranked.length} towns within{' '}
-                {DEFAULT_FILTERS.maxMiles} miles of reported IdeaTek service where fiber reaches under{' '}
-                {DEFAULT_FILTERS.maxFiberPercent}% of homes.
+                <strong>{top.town.name}</strong> scores highest of the {ranked.length}{' '}
+                {ranked.length === 1 ? 'town' : 'towns'} within{' '}
+                {filters.maxMiles} miles of reported IdeaTek service where fiber reaches under{' '}
+                {filters.maxFiberPercent}% of homes.
               </>
             ) : (
               'No towns pass the filters.'
             )}
           </p>
+
+          {/* Above the ranking, so a growing list can't push a slider away while it's dragged. */}
+          <FilterPanel filters={filters} onChange={setFilters} />
+
+          <section aria-labelledby="ranking-heading">
+            <h2 id="ranking-heading">Ranking</h2>
+            <RankedList ranked={ranked} selectedGeoid={selectedGeoid} onSelect={selectFromList} />
+          </section>
+
+          <FilteredList filteredOut={filteredOut} selectedGeoid={selectedGeoid} onSelect={selectFromList} />
 
           <section className="selection" aria-live="polite" aria-labelledby="selection-heading">
             <h2 id="selection-heading">Selected town</h2>
@@ -118,7 +146,7 @@ export default function App() {
                 </ul>
               </>
             ) : (
-              <p>Click a numbered marker on the map.</p>
+              <p>Click a town in the list or on the map.</p>
             )}
           </section>
 

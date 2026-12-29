@@ -141,4 +141,15 @@ describe('the real data', () => {
     ])
     expect(filteredOut).toHaveLength(186)
   })
+
+  // The distance limit decides the answer: Herington is 23.6 miles out and Coffeyville 25.9.
+  it.each([
+    [23, 'Silver Lake'],
+    [24, 'Herington'],
+    [25, 'Herington'],
+    [26, 'Coffeyville'],
+  ])('at a %i mile limit, puts %s first', (maxMiles, first) => {
+    const { ranked } = rankTowns(candidates, DEFAULT_WEIGHTS, { ...DEFAULT_FILTERS, maxMiles })
+    expect(ranked[0].town.name).toBe(first)
+  })
 })
