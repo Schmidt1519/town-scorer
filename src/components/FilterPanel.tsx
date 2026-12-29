@@ -15,7 +15,7 @@ export function FilterPanel({ filters, onChange }: Props) {
       <div className="section-heading">
         <h2 id="filters-heading">Filters</h2>
         <button type="button" className="small-button" disabled={isDefault} onClick={() => onChange(DEFAULT_FILTERS)}>
-          Reset
+          Reset filters
         </button>
       </div>
 

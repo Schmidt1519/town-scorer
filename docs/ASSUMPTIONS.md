@@ -29,3 +29,9 @@ One line each: the question, the choice, and why.
 - **Does the map move when a filter changes?** No, so it doesn't jump around during a drag. "Where to look next" zooms to fit the current ranking.
 - **What about markers that overlap?** They are nudged apart by up to 10 screen pixels. Beyond that they overlap, with the better rank on top, because a bigger nudge would put a town in the wrong place.
 - **Which ranked towns show a name?** The top ten and the selected one. Others show their number until hovered.
+
+## Detail panel and weights
+- **How are the parts of a score rounded?** Together, so the column always adds to the total shown. A part can differ by 0.1 from multiplying the rounded points and weight by hand.
+- **How do the weight sliders reach 100%?** Each percentage is that slider's share of all four, so moving one changes the others.
+- **Which towns show the grant note?** Silver Lake and Auburn. Rossville is also in Shawnee County, but fiber is already available to all its homes.
+- **Is cable coverage scored?** No. It is shown for context: cable is available to 83% to 100% of homes in the six ranked towns, while 24% to 43% of their households have no wired subscription. So unwired often means not subscribed, not unavailable.
