@@ -1,4 +1,5 @@
-import { caveatsFor, roundToSum } from '../lib/explain.ts'
+import type { BriefLookup } from '../lib/briefs.ts'
+import { caveatsFor, MIN_LOCATIONS, roundToSum } from '../lib/explain.ts'
 import { dollars, percent, whole } from '../lib/format.ts'
 import type { FilterReason } from '../lib/ranking.ts'
 import type { CandidateTown } from '../lib/schemas.ts'
@@ -11,6 +12,7 @@ interface Props {
   rankedCount: number
   /** Why the town isn't ranked. Empty when it is. */
   reasons: FilterReason[]
+  brief: BriefLookup
   onClose: () => void
 }
 
@@ -21,7 +23,7 @@ const FORMAT: Record<FactorKey, (value: number | null) => string> = {
   income: dollars,
 }
 
-export function DetailPanel({ town, score, rank, rankedCount, reasons, onClose }: Props) {
+export function DetailPanel({ town, score, rank, rankedCount, reasons, brief, onClose }: Props) {
   // Rounded together so the column adds to the total printed under it.
   const contributions = roundToSum(score.factors.map((f) => f.contribution ?? 0), 1)
   const total = contributions.reduce((sum, part) => sum + part, 0)
@@ -118,11 +120,42 @@ export function DetailPanel({ town, score, rank, rankedCount, reasons, onClose }
         <dd>{whole(town.fccUnits)}</dd>
       </dl>
 
+      {brief.status === 'current' && (
+        <>
+          <h3>The case for and against</h3>
+          <div className="brief">
+            <p>
+              <strong>For:</strong> {brief.brief.caseFor}
+            </p>
+            <p>
+              <strong>Against:</strong> {brief.brief.caseAgainst}
+            </p>
+            <p>
+              <strong>Check on the ground:</strong> {brief.brief.question}
+            </p>
+            <p className="hint">
+              Drafted by Claude from the data shown,{' '}
+              {brief.brief.reviewed ? 'reviewed by Leighton' : 'not yet reviewed'}
+            </p>
+          </div>
+        </>
+      )}
+      {brief.status === 'outOfDate' && (
+        <>
+          <h3>The case for and against</h3>
+          <p>This town&rsquo;s brief is out of date, because its data has changed since.</p>
+        </>
+      )}
+
       <h3>Keep in mind</h3>
       <ul className="caveats">
         {caveatsFor(town).map((caveat) => (
           <li key={caveat}>{caveat}</li>
         ))}
+        <li>
+          Distance runs to the nearest area where IdeaTek reports fiber at {MIN_LOCATIONS} or more
+          locations. Smaller areas on the map may be closer.
+        </li>
         <li>The point ranges and weights are one person&rsquo;s judgment, not industry standards.</li>
       </ul>
     </section>

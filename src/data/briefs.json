@@ -1,0 +1,573 @@
+{
+  "briefs": [
+    {
+      "geoid": "2065600",
+      "model": "claude-opus-5-6",
+      "writtenOn": "2026-12-29",
+      "reviewed": true,
+      "caseFor": "No homes in Silver Lake have fiber available from any provider, based on reported coverage of 0%. The Census counts 772 homes, and 34% of households have no wired internet subscription, though service may still be available to them.",
+      "caseAgainst": "Cable is available to 94% of homes, so most already have a wired option. The rough, straight-line cost estimate is $2,712 per home, including $1,133 to reach the town. A state grant to IdeaTek already funds 336 locations in Shawnee County, and it is unknown whether any are here. Actual fiber routes aren't public.",
+      "question": "Are any of the 336 grant-funded Shawnee County locations in or beside Silver Lake, and would their planned route bring fiber to the town?",
+      "input": {
+        "town": "Silver Lake",
+        "facts": [
+          {
+            "label": "Homes (Census count)",
+            "value": "772"
+          },
+          {
+            "label": "Homes and businesses (FCC count)",
+            "value": "624"
+          },
+          {
+            "label": "Population",
+            "value": "1,553"
+          },
+          {
+            "label": "Median household income",
+            "value": "$56,834"
+          },
+          {
+            "label": "Households without a wired internet subscription (they may still have service available)",
+            "value": "34%"
+          },
+          {
+            "label": "Homes with fiber available from any provider",
+            "value": "0%"
+          },
+          {
+            "label": "Homes with cable internet available",
+            "value": "94%"
+          },
+          {
+            "label": "Straight-line miles to the nearest area where IdeaTek reports fiber at 5 or more locations (smaller areas may be closer)",
+            "value": "9.2"
+          },
+          {
+            "label": "Estimated cost per home (rough)",
+            "value": "$2,712"
+          },
+          {
+            "label": "Part of that cost for wiring the town, the same for every town",
+            "value": "$1,579"
+          },
+          {
+            "label": "Part of that cost for the line to reach the town",
+            "value": "$1,133"
+          }
+        ],
+        "caveats": [
+          "This town is in Shawnee County, where a state grant to IdeaTek already funds 336 locations. The announcement doesn’t name towns, so some of those locations may be here.",
+          "Coverage is what the provider reported to the FCC as of June 30, 2026. Newer builds won’t appear.",
+          "Real cost depends on actual fiber routes, which aren’t public.",
+          "Census figures for small towns have wide margins of error."
+        ]
+      }
+    },
+    {
+      "geoid": "2055100",
+      "model": "claude-opus-5-6",
+      "writtenOn": "2026-12-29",
+      "reviewed": true,
+      "caseFor": "No provider reports fiber to any home in Peabody: availability is 0%. The town has 612 homes and businesses by the FCC count, and 42% of households have no wired internet subscription, though they may still have service available.",
+      "caseAgainst": "Cable internet is available to 100% of homes, so fiber would face an existing wired option. The rough, straight-line estimate is $3,245 per home, including $1,666 for the line to reach town. The nearest area with IdeaTek fiber at 5 or more locations is 8.8 miles away, though smaller areas may be closer. Actual routes and residents' reasons for not subscribing are unknown.",
+      "question": "Among Peabody households without a wired subscription, how many would sign up for fiber, and what keeps them from buying the cable service already available?",
+      "input": {
+        "town": "Peabody",
+        "facts": [
+          {
+            "label": "Homes (Census count)",
+            "value": "502"
+          },
+          {
+            "label": "Homes and businesses (FCC count)",
+            "value": "612"
+          },
+          {
+            "label": "Population",
+            "value": "1,196"
+          },
+          {
+            "label": "Median household income",
+            "value": "$54,653"
+          },
+          {
+            "label": "Households without a wired internet subscription (they may still have service available)",
+            "value": "42%"
+          },
+          {
+            "label": "Homes with fiber available from any provider",
+            "value": "0%"
+          },
+          {
+            "label": "Homes with cable internet available",
+            "value": "100%"
+          },
+          {
+            "label": "Straight-line miles to the nearest area where IdeaTek reports fiber at 5 or more locations (smaller areas may be closer)",
+            "value": "8.8"
+          },
+          {
+            "label": "Estimated cost per home (rough)",
+            "value": "$3,245"
+          },
+          {
+            "label": "Part of that cost for wiring the town, the same for every town",
+            "value": "$1,579"
+          },
+          {
+            "label": "Part of that cost for the line to reach the town",
+            "value": "$1,666"
+          }
+        ],
+        "caveats": [
+          "Coverage is what the provider reported to the FCC as of June 30, 2026. Newer builds won’t appear.",
+          "Real cost depends on actual fiber routes, which aren’t public.",
+          "Census figures for small towns have wide margins of error."
+        ]
+      }
+    },
+    {
+      "geoid": "2003250",
+      "model": "claude-opus-5-6",
+      "writtenOn": "2026-12-29",
+      "reviewed": true,
+      "caseFor": "No homes in Auburn have fiber reported from any provider, and 30% of households have no wired internet subscription, though service may be available to them. The FCC counts 580 homes and businesses, and median household income is $57,875.",
+      "caseAgainst": "Cable is already available to 87% of homes. The rough, straight-line cost estimate is $2,928 per home, including $1,349 for the line to reach town, and actual fiber routes could change it. A state grant to IdeaTek already funds 336 locations in Shawnee County, but the announcement names no towns, so some may be here.",
+      "question": "Do the grant's 336 funded locations include any addresses in or beside Auburn, and would that construction bring a fiber line to the town?",
+      "input": {
+        "town": "Auburn",
+        "facts": [
+          {
+            "label": "Homes (Census count)",
+            "value": "486"
+          },
+          {
+            "label": "Homes and businesses (FCC count)",
+            "value": "580"
+          },
+          {
+            "label": "Population",
+            "value": "1,144"
+          },
+          {
+            "label": "Median household income",
+            "value": "$57,875"
+          },
+          {
+            "label": "Households without a wired internet subscription (they may still have service available)",
+            "value": "30%"
+          },
+          {
+            "label": "Homes with fiber available from any provider",
+            "value": "0%"
+          },
+          {
+            "label": "Homes with cable internet available",
+            "value": "87%"
+          },
+          {
+            "label": "Straight-line miles to the nearest area where IdeaTek reports fiber at 5 or more locations (smaller areas may be closer)",
+            "value": "6.9"
+          },
+          {
+            "label": "Estimated cost per home (rough)",
+            "value": "$2,928"
+          },
+          {
+            "label": "Part of that cost for wiring the town, the same for every town",
+            "value": "$1,579"
+          },
+          {
+            "label": "Part of that cost for the line to reach the town",
+            "value": "$1,349"
+          }
+        ],
+        "caveats": [
+          "This town is in Shawnee County, where a state grant to IdeaTek already funds 336 locations. The announcement doesn’t name towns, so some of those locations may be here.",
+          "Coverage is what the provider reported to the FCC as of June 30, 2026. Newer builds won’t appear.",
+          "Real cost depends on actual fiber routes, which aren’t public.",
+          "Census figures for small towns have wide margins of error."
+        ]
+      }
+    },
+    {
+      "geoid": "2055450",
+      "model": "claude-opus-5-6",
+      "writtenOn": "2026-12-29",
+      "reviewed": true,
+      "caseFor": "No homes in Perry have fiber available from any provider (0%), so a new build would be the first reported. Median household income is $82,375, and 31% of households have no wired internet subscription, though they may still have service available.",
+      "caseAgainst": "Cable is already available to 86% of homes. The rough, straight-line cost estimate is $4,566 per home, including $2,987 just to reach the town. The nearest area where IdeaTek reports fiber at 5 or more locations is 14.3 straight-line miles away, though smaller areas may be closer. Actual fiber routes aren't public, so real cost is unknown.",
+      "question": "Is there existing fiber near Perry that IdeaTek could connect to or lease, so the line to reach the town costs well below $2,987 per home?",
+      "input": {
+        "town": "Perry",
+        "facts": [
+          {
+            "label": "Homes (Census count)",
+            "value": "455"
+          },
+          {
+            "label": "Homes and businesses (FCC count)",
+            "value": "480"
+          },
+          {
+            "label": "Population",
+            "value": "1,069"
+          },
+          {
+            "label": "Median household income",
+            "value": "$82,375"
+          },
+          {
+            "label": "Households without a wired internet subscription (they may still have service available)",
+            "value": "31%"
+          },
+          {
+            "label": "Homes with fiber available from any provider",
+            "value": "0%"
+          },
+          {
+            "label": "Homes with cable internet available",
+            "value": "86%"
+          },
+          {
+            "label": "Straight-line miles to the nearest area where IdeaTek reports fiber at 5 or more locations (smaller areas may be closer)",
+            "value": "14.3"
+          },
+          {
+            "label": "Estimated cost per home (rough)",
+            "value": "$4,566"
+          },
+          {
+            "label": "Part of that cost for wiring the town, the same for every town",
+            "value": "$1,579"
+          },
+          {
+            "label": "Part of that cost for the line to reach the town",
+            "value": "$2,987"
+          }
+        ],
+        "caveats": [
+          "Coverage is what the provider reported to the FCC as of June 30, 2026. Newer builds won’t appear.",
+          "Real cost depends on actual fiber routes, which aren’t public.",
+          "Census figures for small towns have wide margins of error."
+        ]
+      }
+    },
+    {
+      "geoid": "2045950",
+      "model": "claude-opus-5-6",
+      "writtenOn": "2026-12-29",
+      "reviewed": true,
+      "caseFor": "No provider reports fiber to homes in Meriden, where availability is 0%. The town has 418 homes and businesses by the FCC count, and median household income is $76,667. Some 43% of households have no wired internet subscription, though service may be available to them.",
+      "caseAgainst": "Cable is already available to 89% of homes, and we don't know how satisfied its customers are. The rough, straight-line estimate is $5,139 per home, including $3,560 for the line to reach town. The nearest area with IdeaTek fiber reported at 5 or more locations is 11.8 miles away, though smaller areas may be closer.",
+      "question": "Is there existing fiber closer to Meriden that IdeaTek could actually extend or lease, so that the line to reach town costs well below $3,560 per home?",
+      "input": {
+        "town": "Meriden",
+        "facts": [
+          {
+            "label": "Homes (Census count)",
+            "value": "315"
+          },
+          {
+            "label": "Homes and businesses (FCC count)",
+            "value": "418"
+          },
+          {
+            "label": "Population",
+            "value": "716"
+          },
+          {
+            "label": "Median household income",
+            "value": "$76,667"
+          },
+          {
+            "label": "Households without a wired internet subscription (they may still have service available)",
+            "value": "43%"
+          },
+          {
+            "label": "Homes with fiber available from any provider",
+            "value": "0%"
+          },
+          {
+            "label": "Homes with cable internet available",
+            "value": "89%"
+          },
+          {
+            "label": "Straight-line miles to the nearest area where IdeaTek reports fiber at 5 or more locations (smaller areas may be closer)",
+            "value": "11.8"
+          },
+          {
+            "label": "Estimated cost per home (rough)",
+            "value": "$5,139"
+          },
+          {
+            "label": "Part of that cost for wiring the town, the same for every town",
+            "value": "$1,579"
+          },
+          {
+            "label": "Part of that cost for the line to reach the town",
+            "value": "$3,560"
+          }
+        ],
+        "caveats": [
+          "Coverage is what the provider reported to the FCC as of June 30, 2026. Newer builds won’t appear.",
+          "Real cost depends on actual fiber routes, which aren’t public.",
+          "Census figures for small towns have wide margins of error."
+        ]
+      }
+    },
+    {
+      "geoid": "2039150",
+      "model": "claude-opus-5-6",
+      "writtenOn": "2026-12-29",
+      "reviewed": true,
+      "caseFor": "No provider reports fiber to homes in Lecompton, where the Census counts 318 homes. Median household income is $68,977, and 24% of households have no wired internet subscription, though service may still be available to them.",
+      "caseAgainst": "Cable is already available to 83% of homes. The rough, straight-line cost estimate is $5,644 per home, with $4,065 of that for the line to reach town. The nearest area where IdeaTek reports fiber at 5 or more locations is 13.6 straight-line miles away, though smaller areas may be closer. Actual fiber routes, and so real cost, are unknown.",
+      "question": "Is there existing fiber closer to Lecompton that IdeaTek could use or connect to, so the line to reach town costs much less than estimated?",
+      "input": {
+        "town": "Lecompton",
+        "facts": [
+          {
+            "label": "Homes (Census count)",
+            "value": "318"
+          },
+          {
+            "label": "Homes and businesses (FCC count)",
+            "value": "293"
+          },
+          {
+            "label": "Population",
+            "value": "736"
+          },
+          {
+            "label": "Median household income",
+            "value": "$68,977"
+          },
+          {
+            "label": "Households without a wired internet subscription (they may still have service available)",
+            "value": "24%"
+          },
+          {
+            "label": "Homes with fiber available from any provider",
+            "value": "0%"
+          },
+          {
+            "label": "Homes with cable internet available",
+            "value": "83%"
+          },
+          {
+            "label": "Straight-line miles to the nearest area where IdeaTek reports fiber at 5 or more locations (smaller areas may be closer)",
+            "value": "13.6"
+          },
+          {
+            "label": "Estimated cost per home (rough)",
+            "value": "$5,644"
+          },
+          {
+            "label": "Part of that cost for wiring the town, the same for every town",
+            "value": "$1,579"
+          },
+          {
+            "label": "Part of that cost for the line to reach the town",
+            "value": "$4,065"
+          }
+        ],
+        "caveats": [
+          "Coverage is what the provider reported to the FCC as of June 30, 2026. Newer builds won’t appear.",
+          "Real cost depends on actual fiber routes, which aren’t public.",
+          "Census figures for small towns have wide margins of error."
+        ]
+      }
+    },
+    {
+      "geoid": "2031400",
+      "model": "claude-opus-5-6",
+      "writtenOn": "2026-12-29",
+      "reviewed": true,
+      "caseFor": "Fiber from any provider is reported as available to only 1% of homes, so a new fiber network would face little direct fiber competition. Herington has 1,468 homes and businesses by the FCC count, and median household income is $70,574.",
+      "caseAgainst": "Cable internet is available to 98% of homes, so most households already have a wired option. The nearest area where IdeaTek reports fiber at 5 or more locations is 23.6 straight-line miles away, though smaller areas may be closer. The rough, straight-line estimate is $3,433 per home, including $1,854 to reach town. Actual fiber routes are unknown.",
+      "question": "Is there existing fiber near Herington that IdeaTek could lease or connect to, instead of building the full line to reach the town?",
+      "input": {
+        "town": "Herington",
+        "facts": [
+          {
+            "label": "Homes (Census count)",
+            "value": "1,210"
+          },
+          {
+            "label": "Homes and businesses (FCC count)",
+            "value": "1,468"
+          },
+          {
+            "label": "Population",
+            "value": "2,164"
+          },
+          {
+            "label": "Median household income",
+            "value": "$70,574"
+          },
+          {
+            "label": "Households without a wired internet subscription (they may still have service available)",
+            "value": "28%"
+          },
+          {
+            "label": "Homes with fiber available from any provider",
+            "value": "1%"
+          },
+          {
+            "label": "Homes with cable internet available",
+            "value": "98%"
+          },
+          {
+            "label": "Straight-line miles to the nearest area where IdeaTek reports fiber at 5 or more locations (smaller areas may be closer)",
+            "value": "23.6"
+          },
+          {
+            "label": "Estimated cost per home (rough)",
+            "value": "$3,433"
+          },
+          {
+            "label": "Part of that cost for wiring the town, the same for every town",
+            "value": "$1,579"
+          },
+          {
+            "label": "Part of that cost for the line to reach the town",
+            "value": "$1,854"
+          }
+        ],
+        "caveats": [
+          "Coverage is what the provider reported to the FCC as of June 30, 2026. Newer builds won’t appear.",
+          "Real cost depends on actual fiber routes, which aren’t public.",
+          "Census figures for small towns have wide margins of error."
+        ]
+      }
+    },
+    {
+      "geoid": "2014600",
+      "model": "claude-opus-5-6",
+      "writtenOn": "2026-12-29",
+      "reviewed": true,
+      "caseFor": "Only 6% of Coffeyville homes have fiber available from any provider, and 36% of households have no wired internet subscription, though they may still have service available. The FCC counts 5,116 homes and businesses in the town.",
+      "caseAgainst": "Cable is already available to 84% of homes, and median household income is $45,670. The nearest area where IdeaTek reports fiber at 5 or more locations is 25.9 straight-line miles away, though smaller areas may be closer. The rough, straight-line cost estimate is $2,134 per home; actual routes are unknown. Why households lack wired subscriptions is also unknown.",
+      "question": "Would enough Coffeyville households, including current cable customers and those without a wired subscription, switch to or sign up for fiber at the price you would charge?",
+      "input": {
+        "town": "Coffeyville",
+        "facts": [
+          {
+            "label": "Homes (Census count)",
+            "value": "4,434"
+          },
+          {
+            "label": "Homes and businesses (FCC count)",
+            "value": "5,116"
+          },
+          {
+            "label": "Population",
+            "value": "8,662"
+          },
+          {
+            "label": "Median household income",
+            "value": "$45,670"
+          },
+          {
+            "label": "Households without a wired internet subscription (they may still have service available)",
+            "value": "36%"
+          },
+          {
+            "label": "Homes with fiber available from any provider",
+            "value": "6%"
+          },
+          {
+            "label": "Homes with cable internet available",
+            "value": "84%"
+          },
+          {
+            "label": "Straight-line miles to the nearest area where IdeaTek reports fiber at 5 or more locations (smaller areas may be closer)",
+            "value": "25.9"
+          },
+          {
+            "label": "Estimated cost per home (rough)",
+            "value": "$2,134"
+          },
+          {
+            "label": "Part of that cost for wiring the town, the same for every town",
+            "value": "$1,579"
+          },
+          {
+            "label": "Part of that cost for the line to reach the town",
+            "value": "$555"
+          }
+        ],
+        "caveats": [
+          "Coverage is what the provider reported to the FCC as of June 30, 2026. Newer builds won’t appear.",
+          "Real cost depends on actual fiber routes, which aren’t public.",
+          "Census figures for small towns have wide margins of error."
+        ]
+      }
+    },
+    {
+      "geoid": "2070800",
+      "model": "claude-opus-5-6",
+      "writtenOn": "2026-12-29",
+      "reviewed": true,
+      "caseFor": "Only 4% of homes have fiber available from any provider, and the town has 2,346 homes by Census count. Median household income is $80,109, and 29% of households have no wired internet subscription, though they may have service available.",
+      "caseAgainst": "Cable internet is available to 95% of homes, so most customers would have to be won from an existing option. The nearest area where IdeaTek reports fiber at 5 or more locations is 30.8 straight-line miles away, though smaller areas may be closer. The rough, straight-line cost estimate is $2,827 per home. Actual fiber routes are unknown.",
+      "question": "Would enough cable customers in Tonganoxie switch to fiber, given the prices, speeds and reliability they get today?",
+      "input": {
+        "town": "Tonganoxie",
+        "facts": [
+          {
+            "label": "Homes (Census count)",
+            "value": "2,346"
+          },
+          {
+            "label": "Homes and businesses (FCC count)",
+            "value": "2,672"
+          },
+          {
+            "label": "Population",
+            "value": "5,891"
+          },
+          {
+            "label": "Median household income",
+            "value": "$80,109"
+          },
+          {
+            "label": "Households without a wired internet subscription (they may still have service available)",
+            "value": "29%"
+          },
+          {
+            "label": "Homes with fiber available from any provider",
+            "value": "4%"
+          },
+          {
+            "label": "Homes with cable internet available",
+            "value": "95%"
+          },
+          {
+            "label": "Straight-line miles to the nearest area where IdeaTek reports fiber at 5 or more locations (smaller areas may be closer)",
+            "value": "30.8"
+          },
+          {
+            "label": "Estimated cost per home (rough)",
+            "value": "$2,827"
+          },
+          {
+            "label": "Part of that cost for wiring the town, the same for every town",
+            "value": "$1,579"
+          },
+          {
+            "label": "Part of that cost for the line to reach the town",
+            "value": "$1,248"
+          }
+        ],
+        "caveats": [
+          "Coverage is what the provider reported to the FCC as of June 30, 2026. Newer builds won’t appear.",
+          "Real cost depends on actual fiber routes, which aren’t public.",
+          "Census figures for small towns have wide margins of error."
+        ]
+      }
+    }
+  ]
+}

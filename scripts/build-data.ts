@@ -7,6 +7,7 @@ import { readFile, stat, writeFile } from 'node:fs/promises'
 import { cellsToMultiPolygon, cellToLatLng } from 'h3-js'
 import Papa from 'papaparse'
 import { z } from 'zod'
+import { MIN_LOCATIONS } from '../src/lib/explain.ts'
 import { nearest } from '../src/lib/geo.ts'
 import {
   coverageFileSchema,
@@ -21,9 +22,6 @@ import {
 const FCC_AS_OF = '2026-06-30'
 const MIN_HOMES = 300
 const ALREADY_SERVED_MILES = 1
-// Over half of IdeaTek's hexagons hold fewer than 5 locations. A few scattered addresses are
-// weak evidence of a network to extend, so distance ignores them. The map still shows them.
-const MIN_LOCATIONS = 5
 // Same precision the app shows, so a town reading "15.0 miles" always passes a 15-mile filter.
 // Cherryvale is the live case: 15.008 miles from Parsons.
 const MILES_DECIMALS = 1

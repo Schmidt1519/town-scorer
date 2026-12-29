@@ -9,7 +9,8 @@
     "lint": "oxlint --deny-warnings",
     "preview": "vite preview",
     "test": "vitest run --passWithNoTests",
-    "data": "node scripts/build-data.ts"
+    "data": "node scripts/build-data.ts",
+    "briefs": "node --env-file-if-exists=.env.local scripts/build-briefs.ts"
   },
   "dependencies": {
     "leaflet": "^1.9.4",
@@ -19,6 +20,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@anthropic-ai/sdk": "^1.25.0",
     "@types/leaflet": "^1.9.23",
     "@types/node": "^26.6.12",
     "@types/papaparse": "^5.5.3",

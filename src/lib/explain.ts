@@ -33,6 +33,12 @@ export function weightPercents(weights: Weights): Weights | null {
   return { homes, cost, unwired, income }
 }
 
+/**
+ * Distance counts only areas (hexagons) with this many reported locations. Over half of IdeaTek's
+ * have fewer, and a few scattered addresses are weak evidence of a network to extend.
+ */
+export const MIN_LOCATIONS = 5
+
 const GENERAL_CAVEATS = [
   'Coverage is what the provider reported to the FCC as of June 30, 2026. Newer builds won’t appear.',
   'Real cost depends on actual fiber routes, which aren’t public.',
