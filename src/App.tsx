@@ -8,15 +8,18 @@ import { LayerPanel } from './components/LayerPanel.tsx'
 import { RankedList } from './components/RankedList.tsx'
 import { TownMap, type Layers } from './components/TownMap.tsx'
 import { WeightPanel } from './components/WeightPanel.tsx'
+import briefsJson from './data/briefs.json'
 import coverageJson from './data/coverage.json'
 import townsJson from './data/towns.json'
 import { DEFAULT_FILTERS, rankTowns } from './lib/ranking.ts'
+import { briefFor, briefsFileSchema } from './lib/briefs.ts'
 import { coverageFileSchema, townsFileSchema } from './lib/schemas.ts'
 import { DEFAULT_WEIGHTS } from './lib/scoring.ts'
 
 // The data ships with the app, so a file in the wrong shape stops here with a clear error.
 const { candidates, served: servedTowns, servedUnincorporated } = townsFileSchema.parse(townsJson)
 const coverage = coverageFileSchema.parse(coverageJson)
+const { briefs } = briefsFileSchema.parse(briefsJson)
 const served = [...servedTowns, ...servedUnincorporated]
 
 type View = 'next' | 'served'
@@ -184,6 +187,7 @@ export default function App() {
             rank={selectedRanked?.rank ?? null}
             rankedCount={ranked.length}
             reasons={selectedFiltered?.reasons ?? []}
+            brief={briefFor(selected.town, briefs)}
             onClose={closeDetails}
           />
         )}

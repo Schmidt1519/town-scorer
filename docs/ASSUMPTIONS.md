@@ -10,7 +10,7 @@ One line each: the question, the choice, and why.
 - **Where do the ranges and weights come from?** My judgment, not industry standards. The app says so.
 
 ## Data
-- **Which hexagons count for distance?** Those with 5 or more reported locations. Over half (2,604 of 4,786) have fewer, and a few scattered addresses are weak evidence of a network to extend. It matters most for Peabody: 3.0 miles by any hexagon, 8.8 by this rule. The cutoff of 5 is a judgment call. The map shows every hexagon.
+- **Which hexagons count for distance?** Those with 5 or more reported locations. Over half (2,604 of 4,786) have fewer, and a few scattered addresses are weak evidence of a network to extend. It matters most for Peabody: 3.0 miles by any hexagon, 8.8 by this rule. The cutoff of 5 is a judgment call. The map shows every hexagon. The detail panel states this rule, because a smaller area on the map can be closer.
 - **Which hexagons count for "may already serve this town"?** Any of them, because even one reported address near the center is worth a question.
 - **Which companies count as IdeaTek?** Only rows with the brand "IdeaTek", under provider IDs 190410 and 130460. Wave Wireless files separately, so it is left out. Including it would bring Coffeyville from 25.9 to 10.7 miles.
 - **How precise are distances?** One decimal, the same as shown on screen, so the filter always agrees with the number displayed.
@@ -35,3 +35,10 @@ One line each: the question, the choice, and why.
 - **How do the weight sliders reach 100%?** Each percentage is that slider's share of all four, so moving one changes the others.
 - **Which towns show the grant note?** Silver Lake and Auburn. Rossville is also in Shawnee County, but fiber is already available to all its homes.
 - **Is cable coverage scored?** No. It is shown for context: cable is available to 83% to 100% of homes in the six ranked towns, while 24% to 43% of their households have no wired subscription. So unwired often means not subscribed, not unavailable.
+
+## AI briefs
+- **Which towns get one?** Nine: the six ranked by default, plus Herington, Coffeyville and Tonganoxie, which rise to the top as the distance limit is raised. Other towns show no brief section.
+- **What is Claude sent?** Only that town's figures, formatted as the detail panel shows them, and its caveats. No rank or score, because those change with the sliders.
+- **What does the automatic check catch?** Numbers that weren't in the input, the wrong unit (34 homes instead of 34%), numbers spelled out in words, any mention of rank or score, and a bad length or ending. It can't catch a real number attached to the wrong fact, or a poor argument, so a person reads each one.
+- **How is that reading enforced?** Each new brief is saved with `"reviewed": false`, and a test fails until it is changed to true by hand. That blocks the commit.
+- **What if the data changes?** Each brief keeps the figures it was written from. If any differ from the current ones, the panel says the brief is out of date instead of showing it.
