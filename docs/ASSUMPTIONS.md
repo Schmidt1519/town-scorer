@@ -18,3 +18,9 @@ One line each: the question, the choice, and why.
 - **Which home count is scored?** Census housing units. The FCC's own unit count is stored to show beside it, because the two can differ widely in small towns.
 - **What does "unwired" mean?** Households without a cable, fiber or DSL subscription. It doesn't mean service is unavailable. The FCC cable share is stored for context and isn't scored.
 - **Are business-only rows included in coverage?** Yes. The layer shows where any fiber service is reported.
+
+## Filters and ranking
+- **What if a town's fiber share or distance is unknown?** It is hidden, with "unknown" as the reason. We can't show that it passes, and counting it as zero would claim it has no fiber. No town in the current data is affected.
+- **How is the fiber limit compared?** On the whole percent shown on screen, so a town shown as 50% is always treated as 50%.
+- **What if every slider is at zero?** Scores and ranks are unknown, not zero.
+- **How are ties broken?** By town name.
