@@ -659,6 +659,73 @@
    "lon": -100.1956737
   }
  ],
+ "servedUnincorporated": [
+  {
+   "name": "Bazaar",
+   "lat": 38.27197,
+   "lon": -96.53529
+  },
+  {
+   "name": "Bloom",
+   "lat": 37.48642,
+   "lon": -99.89625
+  },
+  {
+   "name": "Castleton",
+   "lat": 37.8678,
+   "lon": -97.96923
+  },
+  {
+   "name": "Kingsdown",
+   "lat": 37.52503,
+   "lon": -99.75875
+  },
+  {
+   "name": "Medora",
+   "lat": 38.14891,
+   "lon": -97.84561
+  },
+  {
+   "name": "Modoc",
+   "lat": 38.48697,
+   "lon": -101.08183
+  },
+  {
+   "name": "Murdock",
+   "lat": 37.61113,
+   "lon": -97.9309
+  },
+  {
+   "name": "Toledo",
+   "lat": 38.42224,
+   "lon": -96.37112
+  },
+  {
+   "name": "Trousdale",
+   "lat": 37.8153,
+   "lon": -99.08567
+  },
+  {
+   "name": "Wellsford",
+   "lat": 37.61669,
+   "lon": -99.02872
+  },
+  {
+   "name": "Wright",
+   "lat": 37.78058,
+   "lon": -99.89208
+  },
+  {
+   "name": "Yoder",
+   "lat": 37.9403,
+   "lon": -97.86839
+  },
+  {
+   "name": "Zook",
+   "lat": 38.0578,
+   "lon": -99.08706
+  }
+ ],
  "candidates": [
   {
    "geoid": "2000125",

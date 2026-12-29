@@ -13,6 +13,13 @@ export const servedTownSchema = z.object({
   lon: z.number(),
 })
 
+/** On the provider's list, but too small to be an incorporated place, so it has no Census data. */
+export const servedPlaceSchema = z.object({
+  name: z.string().min(1),
+  lat: z.number(),
+  lon: z.number(),
+})
+
 /** Raw facts only. Cost and score are worked out in the app. null always means "unknown". */
 export const candidateTownSchema = servedTownSchema.extend({
   population: count.nullable(),
@@ -41,6 +48,8 @@ export const townsFileSchema = z.object({
   minHomes: count,
   minLocations: count,
   served: z.array(servedTownSchema),
+  /** Shown on the map only. Distances are measured to `served`. */
+  servedUnincorporated: z.array(servedPlaceSchema),
   candidates: z.array(candidateTownSchema),
 })
 
@@ -61,6 +70,7 @@ export const coverageFileSchema = z.object({
 })
 
 export type ServedTown = z.infer<typeof servedTownSchema>
+export type ServedPlace = z.infer<typeof servedPlaceSchema>
 export type CandidateTown = z.infer<typeof candidateTownSchema>
 export type TownsFile = z.infer<typeof townsFileSchema>
 export type CoverageFile = z.infer<typeof coverageFileSchema>

@@ -13,6 +13,7 @@ import {
   townsFileSchema,
   type CandidateTown,
   type CoverageFile,
+  type ServedPlace,
   type ServedTown,
   type TownsFile,
 } from '../src/lib/schemas.ts'
@@ -38,6 +39,17 @@ const CENSUS_URL =
   'https://api.censusreporter.org/1.0/data/show/latest?table_ids=B01003,B19013,B25001,B28002&geo_ids=160%7C04000US20'
 const TIGER_URL =
   'https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4/query?where=STATE%3D%2720%27&outFields=GEOID,BASENAME,CENTLAT,CENTLON&returnGeometry=false&f=json'
+// Unincorporated places aren't in the Census town file, so their coordinates come from the USGS.
+const gnisUrl = (names: string[]) => {
+  const list = names.map((name) => `'${name.replaceAll("'", "''")}'`).join(',')
+  const query = new URLSearchParams({
+    where: `state_alpha='KS' AND gaz_name IN (${list})`,
+    outFields: 'gaz_name,county_name',
+    outSR: '4326',
+    f: 'json',
+  })
+  return `https://carto.nationalmap.gov/arcgis/rest/services/geonames/MapServer/3/query?${query}`
+}
 
 const round = (value: number, places: number) => Number(value.toFixed(places))
 
@@ -72,7 +84,15 @@ const tigerSchema = z.object({
   ),
 })
 
-const servedListSchema = z.object({ towns: z.array(z.string()) })
+const servedListSchema = z.object({ towns: z.array(z.string()), unincorporated: z.array(z.string()) })
+const gnisSchema = z.object({
+  features: z.array(
+    z.object({
+      attributes: z.object({ gaz_name: z.string() }),
+      geometry: z.object({ points: z.array(z.tuple([z.number(), z.number()])).length(1) }),
+    }),
+  ),
+})
 const firstPassSchema = z.object({
   towns: z.array(z.object({ geoid: z.string(), name: z.string(), fiberPctRange: z.string().nullable() })),
 })
@@ -173,7 +193,9 @@ async function readCoverage(): Promise<Map<string, number>> {
 
 const census = censusSchema.parse(await readOrDownload('census-reporter.json', CENSUS_URL))
 const tiger = tigerSchema.parse(await readOrDownload('tigerweb.json', TIGER_URL))
-const servedNames = new Set(servedListSchema.parse(await readJson(data('served-towns.json'))).towns)
+const servedList = servedListSchema.parse(await readJson(data('served-towns.json')))
+const servedNames = new Set(servedList.towns)
+const gnis = gnisSchema.parse(await readOrDownload('usgs-places.json', gnisUrl(servedList.unincorporated)))
 const firstPass = firstPassSchema.parse(await readJson(data('first-pass.json')))
 const places = await readPlaces()
 const locationsByHexagon = await readCoverage()
@@ -191,6 +213,12 @@ const allTowns: ServedTown[] = tiger.features.map(({ attributes: a }) => ({
   lon: a.CENTLON,
 }))
 const served = allTowns.filter((town) => servedNames.has(town.name))
+const servedUnincorporated: ServedPlace[] = gnis.features
+  .map(({ attributes, geometry }) => {
+    const [lon, lat] = geometry.points[0]
+    return { name: attributes.gaz_name, lat: round(lat, 5), lon: round(lon, 5) }
+  })
+  .sort((a, b) => a.name.localeCompare(b.name))
 
 const candidates: CandidateTown[] = []
 for (const town of allTowns) {
@@ -231,6 +259,7 @@ const townsFile: TownsFile = {
   minHomes: MIN_HOMES,
   minLocations: MIN_LOCATIONS,
   served,
+  servedUnincorporated,
   candidates,
 }
 
@@ -267,6 +296,8 @@ const milesFor = (name: string) => candidates.find((town) => town.name === name)
 
 check('incorporated towns', allTowns.length, 626)
 check('served towns matched by name', served.length, servedNames.size)
+check('unincorporated served places found', servedUnincorporated.length, servedList.unincorporated.length)
+check('of those, different names', new Set(servedUnincorporated.map((p) => p.name)).size, servedList.unincorporated.length)
 check('candidate towns', candidates.length, 192)
 check('within 15 miles of a served town', candidates.filter((t) => t.milesToServedTown <= 15).length, 25)
 check('hexagons with reported IdeaTek fiber', hexagons.length, 4786)
