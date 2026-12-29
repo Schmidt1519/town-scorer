@@ -24,3 +24,8 @@ One line each: the question, the choice, and why.
 - **How is the fiber limit compared?** On the whole percent shown on screen, so a town shown as 50% is always treated as 50%.
 - **What if every slider is at zero?** Scores and ranks are unknown, not zero.
 - **How are ties broken?** By town name.
+
+## Map
+- **Does the map move when a filter changes?** No, so it doesn't jump around during a drag. "Where to look next" zooms to fit the current ranking.
+- **What about markers that overlap?** They are nudged apart by up to 10 screen pixels. Beyond that they overlap, with the better rank on top, because a bigger nudge would put a town in the wrong place.
+- **Which ranked towns show a name?** The top ten and the selected one. Others show their number until hovered.

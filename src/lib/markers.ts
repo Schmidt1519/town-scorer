@@ -19,16 +19,27 @@ export function scoreBand(score: number): ScoreBand {
 /** Radius in pixels: 12 at a score of 0, 20 at 100. */
 export const markerRadius = (score: number | null) => 12 + (score ?? 0) * 0.08
 
+/**
+ * Loosening the filters can rank over a hundred towns, and their names would cover the map.
+ * Past the top ten, a town shows only its number until it is hovered or selected.
+ */
+export const showsName = (rank: number | null, selected: boolean) =>
+  selected || (rank !== null && rank <= 10)
+
 interface Circle {
   x: number
   y: number
   r: number
 }
 
+const MAX_NUDGE = 10
+
 /**
  * Nudges overlapping circles apart, each by half the overlap, along the line between them.
  * Perry and Lecompton are about 2 miles apart, so without this one hides the other's number.
  * The nudge is in screen pixels and disappears as you zoom in and the towns separate.
+ * It is capped, because in a crowd the pushes add up and could move a town into another state.
+ * Past the cap markers overlap, which is honest: they really are that close at that zoom.
  */
 export function spreadOverlaps(circles: readonly Circle[]): Circle[] {
   const moved = circles.map((circle) => ({ ...circle }))
@@ -53,5 +64,9 @@ export function spreadOverlaps(circles: readonly Circle[]): Circle[] {
     }
     if (!anyOverlap) break
   }
-  return moved
+  return moved.map((circle, i) => {
+    const [dx, dy] = [circle.x - circles[i].x, circle.y - circles[i].y]
+    const scale = Math.min(1, MAX_NUDGE / Math.hypot(dx, dy))
+    return scale < 1 ? { ...circle, x: circles[i].x + dx * scale, y: circles[i].y + dy * scale } : circle
+  })
 }

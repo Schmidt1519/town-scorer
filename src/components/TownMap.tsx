@@ -11,7 +11,7 @@ import {
   useMapEvents,
 } from 'react-leaflet'
 import { dollars, percent, whole } from '../lib/format.ts'
-import { markerRadius, scoreBand, spreadOverlaps } from '../lib/markers.ts'
+import { markerRadius, scoreBand, showsName, spreadOverlaps } from '../lib/markers.ts'
 import type { FilteredTown, RankedTown } from '../lib/ranking.ts'
 import type { CoverageFile, ServedPlace } from '../lib/schemas.ts'
 import { costPerHome } from '../lib/scoring.ts'
@@ -55,13 +55,14 @@ function rankedIcon({ town, rank, score }: RankedTown, selected: boolean, nudge:
   circle.style.color = band.text
   circle.textContent = rank === null ? '?' : String(rank)
 
-  const name = document.createElement('span')
-  name.className = 'rank-name'
-  name.textContent = town.name
-
   const content = document.createElement('div')
   content.className = 'rank-content'
-  content.append(circle, name)
+  content.append(circle)
+
+  const name = document.createElement('span')
+  name.className = showsName(rank, selected) ? 'rank-name' : 'visually-hidden'
+  name.textContent = town.name
+  content.append(name)
 
   return L.divIcon({
     className: 'rank-marker',
@@ -102,8 +103,10 @@ function RankedMarkers({
       key={town.geoid}
       position={[town.lat, town.lon]}
       icon={icons[i]}
-      zIndexOffset={1000}
+      // Leaflet stacks markers by latitude. Outweigh that so the better rank is always on top.
+      zIndexOffset={(ranked.length - i) * 1000}
       riseOnHover
+      riseOffset={1_000_000}
       eventHandlers={{
         click: () => onSelect(town.geoid),
         // Leaflet makes markers focusable but doesn't turn Enter into a click.
@@ -132,7 +135,8 @@ function RankedMarkers({
 }
 
 export function TownMap(props: Props) {
-  const { mapRef, initialBounds, fitOptions, coverage, served, filteredOut, layers, onSelect } = props
+  const { mapRef, initialBounds, fitOptions, coverage, served, filteredOut, layers, selectedGeoid, onSelect } =
+    props
   const [tilesFailed, setTilesFailed] = useState(false)
 
   return (
@@ -167,7 +171,11 @@ export function TownMap(props: Props) {
               key={town.geoid}
               center={[town.lat, town.lon]}
               radius={5}
-              pathOptions={{ color: '#6b6b6b', weight: 1.5, fillColor: '#ffffff', fillOpacity: 0.7 }}
+              pathOptions={
+                town.geoid === selectedGeoid
+                  ? { color: '#1c1c1a', weight: 4, fillColor: '#ffffff', fillOpacity: 1 }
+                  : { color: '#6b6b6b', weight: 1.5, fillColor: '#ffffff', fillOpacity: 0.7 }
+              }
               eventHandlers={{ click: () => onSelect(town.geoid) }}
             >
               <Tooltip direction="top">
