@@ -50,10 +50,21 @@ export interface Score {
   factors: FactorScore[]
 }
 
-/** Wiring the town, plus each home's share of the straight line needed to reach it. */
-export function costPerHome(milesToCoverage: number | null, homes: number): number | null {
+/** Per home: wiring the town, and a share of the straight line needed to reach it. */
+export function costParts(
+  milesToCoverage: number | null,
+  homes: number,
+): { inTown: number; reachingTown: number } | null {
   if (milesToCoverage === null || homes <= 0) return null
-  return IN_TOWN_COST_PER_HOME + (milesToCoverage * FEET_PER_MILE * LINE_COST_PER_FOOT) / homes
+  return {
+    inTown: IN_TOWN_COST_PER_HOME,
+    reachingTown: (milesToCoverage * FEET_PER_MILE * LINE_COST_PER_FOOT) / homes,
+  }
+}
+
+export function costPerHome(milesToCoverage: number | null, homes: number): number | null {
+  const parts = costParts(milesToCoverage, homes)
+  return parts && parts.inTown + parts.reachingTown
 }
 
 export function unwiredShare(households: number | null, wired: number | null): number | null {
