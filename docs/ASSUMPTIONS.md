@@ -1,3 +1,20 @@
 # Assumptions
 
 One line each: the question, the choice, and why.
+
+## Scoring
+- **Fixed or relative ranges?** Fixed, so a town's score doesn't move when a filter changes.
+- **Is distance scored?** No. It already drives cost, so scoring both would count it twice. It is also a filter (15 miles by default), which hides some high-scoring towns, so the app shows why each town was filtered out.
+- **How does income count?** As a small plus, for ability to pay. It could also signal less need, so its weight is low.
+- **Distance to what?** Reported coverage, not the nearest town on the service list. Closer to the truth, but still not a real cable route.
+- **Where do the ranges and weights come from?** My judgment, not industry standards. The app says so.
+
+## Data
+- **Which hexagons count for distance?** Those with 5 or more reported locations. Over half (2,604 of 4,786) have fewer, and a few scattered addresses are weak evidence of a network to extend. It matters most for Peabody: 3.0 miles by any hexagon, 8.8 by this rule. The cutoff of 5 is a judgment call. The map shows every hexagon.
+- **Which hexagons count for "may already serve this town"?** Any of them, because even one reported address near the center is worth a question.
+- **Which companies count as IdeaTek?** Only rows with the brand "IdeaTek", under provider IDs 190410 and 130460. Wave Wireless files separately, so it is left out. Including it would bring Coffeyville from 25.9 to 10.7 miles.
+- **How precise are distances?** One decimal, the same as shown on screen, so the filter always agrees with the number displayed.
+- **What is a town?** An incorporated place with 300 or more housing units. Census-designated places are left out.
+- **Which home count is scored?** Census housing units. The FCC's own unit count is stored to show beside it, because the two can differ widely in small towns.
+- **What does "unwired" mean?** Households without a cable, fiber or DSL subscription. It doesn't mean service is unavailable. The FCC cable share is stored for context and isn't scored.
+- **Are business-only rows included in coverage?** Yes. The layer shows where any fiber service is reported.
